@@ -1,0 +1,19 @@
+{
+  "name": "event-application-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple backend for the Event App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "reset": "node -e \"require('fs').rmSync('db/events.db', { force: true })\""
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
