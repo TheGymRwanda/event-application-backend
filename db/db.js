@@ -15,7 +15,6 @@ try {
   process.exit(1);
 }
 
-// On Vercel, only the /tmp folder can be written to, and it is emptied often.
 const file = process.env.VERCEL ? "/tmp/events.db" : path.join(__dirname, "events.db");
 const db = new DatabaseSync(file);
 
