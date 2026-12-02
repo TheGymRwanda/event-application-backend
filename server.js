@@ -2,12 +2,14 @@
 const express = require("express");
 const cors = require("cors");
 const db = require("./db/db");
+const setupDocs = require("./docs/swagger");
 
 const app = express();
 const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+setupDocs(app); // API docs at /docs
 
 app.get("/api/events", (req, res) => {
   const events = db.prepare("SELECT * FROM events").all();
@@ -46,4 +48,5 @@ app.listen(PORT, "localhost", (error) => {
     process.exit(1);
   }
   console.log(`Server is running: http://localhost:${PORT}/api`);
+  console.log(`Try the API:       http://localhost:${PORT}/docs`);
 });
