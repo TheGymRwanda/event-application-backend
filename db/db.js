@@ -15,7 +15,9 @@ try {
   process.exit(1);
 }
 
-const db = new DatabaseSync(path.join(__dirname, "events.db"));
+// On Vercel, only the /tmp folder can be written to, and it is emptied often.
+const file = process.env.VERCEL ? "/tmp/events.db" : path.join(__dirname, "events.db");
+const db = new DatabaseSync(file);
 
 // The first time, create the tables and add the events from seed.sql.
 const eventsTable = db
