@@ -9,7 +9,7 @@ const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
-setupDocs(app); // API docs at /docs
+setupDocs(app); // API docs on the main page
 
 app.get("/api/events", (req, res) => {
   const events = db.prepare("SELECT * FROM events").all();
@@ -47,6 +47,5 @@ app.listen(PORT, "localhost", (error) => {
     console.error(error.message);
     process.exit(1);
   }
-  console.log(`Server is running: http://localhost:${PORT}/api`);
-  console.log(`Try the API:       http://localhost:${PORT}/docs`);
+  console.log(`Server is running: http://localhost:${PORT}`);
 });

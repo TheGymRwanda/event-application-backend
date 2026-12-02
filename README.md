@@ -11,9 +11,7 @@ npm run dev
 
 You only need `npm install` the first time.
 
-Then open <http://localhost:3000/api/events>.
-
-To try the API, open <http://localhost:3000/docs>. Click an endpoint, then **Try it out** and **Execute**. New endpoints in `server.js` appear there by themselves: just refresh the page. Press **Ctrl + C** to stop the server.
+Then open <http://localhost:3000> to see and try the API. Click an endpoint, then **Try it out** and **Execute**. New endpoints in `server.js` appear there by themselves: just refresh the page. Press **Ctrl + C** to stop the server.
 
 When you save a change in a `.js` file, the server restarts by itself.
 
@@ -31,7 +29,7 @@ When you save a change in a `.js` file, the server restarts by itself.
 | `server.js`       | **Start here.** The 3 endpoints, written with Express |
 | `db/seed.sql`     | The first events in the database                   |
 | `db/db.js`        | Opens the database and creates the tables          |
-| `docs/swagger.js` | Makes the API docs page at `/docs`                 |
+| `docs/swagger.js` | Makes the API docs on the main page               |
 
 ## Data
 
