@@ -82,6 +82,22 @@ app.delete("/api/events/:id", (req, res) => {
   res.status(204).end();
 });
 
+
+app.get("/api/events/:id", (req, res) => {
+  const { id } = req.params;
+
+  const event = db.prepare("SELECT * FROM events WHERE id = ?").get(id);
+
+  if(event === undefined) {
+    res.status(404).json({
+      message: "Not found"
+    })
+  }
+
+  res.status(200).json(event);
+});
+
+
 /**************************************************************
  * toEvent – get an event ready to send to the frontend
  *
