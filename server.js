@@ -13,7 +13,7 @@ const setupDocs = require("./docs/swagger");
  **************************************************************/
 
 const app = express();
-const PORT = 3000;
+const PORT = 4000;
 
 /**************************************************************
  * Setup
@@ -40,6 +40,11 @@ app.get("/api/events", (req, res) => {
   const events = db.prepare("SELECT * FROM events").all();
 
   res.status(200).json(events.map(toEvent));
+});
+
+
+app.get("/api/hello", (req, res) => {
+  res.status(200).json({ "message": "Hello from the Event App" });
 });
 
 /**************************************************************
@@ -77,6 +82,22 @@ app.delete("/api/events/:id", (req, res) => {
   res.status(204).end();
 });
 
+
+app.get("/api/events/:id", (req, res) => {
+  const { id } = req.params;
+
+  const event = db.prepare("SELECT * FROM events WHERE id = ?").get(id);
+
+  if(event === undefined) {
+    res.status(404).json({
+      message: "Not found"
+    })
+  }
+
+  res.status(200).json(event);
+});
+
+
 /**************************************************************
  * toEvent – get an event ready to send to the frontend
  *
@@ -101,5 +122,5 @@ app.listen(PORT, "localhost", (error) => {
     console.error(error.message);
     process.exit(1);
   }
-  console.log(`Server is running: http://localhost:${PORT}`);
+  console.log(`Our server is running: http://localhost:${PORT}`);
 });
