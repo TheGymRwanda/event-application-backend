@@ -42,6 +42,11 @@ app.get("/api/events", (req, res) => {
   res.status(200).json(events.map(toEvent));
 });
 
+
+app.get("/api/hello", (req, res) => {
+  res.status(200).json({ "message": "Hello from the Event App" });
+});
+
 /**************************************************************
  * POST /api/events – create an event
  *
