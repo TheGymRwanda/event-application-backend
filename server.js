@@ -37,7 +37,7 @@ setupDocs(app);
  * send them back as a list.
  **************************************************************/
 app.get("/api/events", (req, res) => {
-  const events = db.prepare("SELECT * FROM events").all();
+  const events = db.prepare("SELECT * FROM events ORDER BY dateTime").all();
 
   res.status(200).json(events.map(toEvent));
 });
@@ -52,6 +52,28 @@ app.get("/api/hello", (req, res) => {
 });
 
 /**************************************************************
+ * GET /api/hello/:name – say hello to someone
+ *
+ * The name in the address (for example /api/hello/Amina) is
+ * used in the greeting.
+ **************************************************************/
+app.get("/api/hello/:name", (req, res) => {
+  res.status(200).json({ message: `Hello ${req.params.name}` });
+});
+
+/**************************************************************
+ * GET /api/events/count – how many events there are
+ *
+ * This route must come before GET /api/events/:id, otherwise
+ * "count" would be read as an id.
+ **************************************************************/
+app.get("/api/events/count", (req, res) => {
+  const row = db.prepare("SELECT COUNT(*) AS count FROM events").get();
+
+  res.status(200).json({ count: row.count });
+});
+
+/**************************************************************
  * POST /api/events – create an event
  *
  * The frontend calls this when someone fills in the
@@ -62,6 +84,16 @@ app.get("/api/hello", (req, res) => {
  **************************************************************/
 app.post("/api/events", (req, res) => {
   const { name, description, dateTime } = req.body;
+
+  if (typeof name !== "string" || !name.trim()) {
+    return res.status(400).json({ error: "name is required" });
+  }
+  if (typeof description !== "string" || !description.trim()) {
+    return res.status(400).json({ error: "description is required" });
+  }
+  if (!dateTime) {
+    return res.status(400).json({ error: "dateTime is required" });
+  }
 
   const event = db
     .prepare("INSERT INTO events (name, description, dateTime) VALUES (?, ?, ?) RETURNING *")
@@ -100,7 +132,11 @@ app.get("/api/events/:id", (req, res) => {
 app.delete("/api/events/:id", (req, res) => {
   const { id } = req.params;
 
-  db.prepare("DELETE FROM events WHERE id = ?").run(id);
+  const result = db.prepare("DELETE FROM events WHERE id = ?").run(id);
+
+  if (result.changes === 0) {
+    return res.status(404).json({ error: "Event not found" });
+  }
 
   res.status(204).end();
 });
