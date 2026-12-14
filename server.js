@@ -43,6 +43,15 @@ app.get("/api/events", (req, res) => {
 });
 
 /**************************************************************
+ * GET /api/hello – a first simple endpoint
+ *
+ * Sends back a short greeting message.
+ **************************************************************/
+app.get("/api/hello", (req, res) => {
+  res.status(200).json({ message: "Hello from the Event App" });
+});
+
+/**************************************************************
  * POST /api/events – create an event
  *
  * The frontend calls this when someone fills in the
