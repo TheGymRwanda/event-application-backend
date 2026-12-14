@@ -62,6 +62,25 @@ app.post("/api/events", (req, res) => {
 });
 
 /**************************************************************
+ * GET /api/events/:id – get one event
+ *
+ * Reads the id from the address (for example /api/events/2) and
+ * sends back that single event. If no event has this id, we
+ * answer 404 Not Found.
+ **************************************************************/
+app.get("/api/events/:id", (req, res) => {
+  const { id } = req.params;
+
+  const event = db.prepare("SELECT * FROM events WHERE id = ?").get(id);
+
+  if (!event) {
+    return res.status(404).json({ error: "Event not found" });
+  }
+
+  res.status(200).json(toEvent(event));
+});
+
+/**************************************************************
  * DELETE /api/events/:id – delete an event
  *
  * The frontend calls this when someone clicks "Delete event".
@@ -101,5 +120,5 @@ app.listen(PORT, "localhost", (error) => {
     console.error(error.message);
     process.exit(1);
   }
-  console.log(`Server is running: http://localhost:${PORT}`);
+  console.log(`Event server is ready! Open http://localhost:${PORT}`);
 });
